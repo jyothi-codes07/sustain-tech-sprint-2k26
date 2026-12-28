@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Issue (EcoReport) — GreenCampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-positive': '#D8F3DC',
+        'on-mint-positive': '#0D3B22',
+        'amber-pending': '#F9EBC8',
+        'on-amber-pending': '#5C4300',
+        'coral-urgent': '#FADFD8',
+        'on-coral-urgent': '#8B2618',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#44664B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5ECC9',
+        'light-on-secondary-container': '#15371F',
+        'light-tertiary': '#4E3800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6B4E00',
+        'light-on-tertiary-container': '#F6BE39',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FAF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FAF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EF',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E3E3DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#92D5A8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#AAD0AE',
+        'dark-on-secondary': '#15371F',
+        'dark-secondary-container': '#2C4E34',
+        'dark-on-secondary-container': '#C5ECC9',
+        'dark-tertiary': '#F6BE39',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#6B4E00',
+        'dark-on-tertiary-container': '#F6BE39',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121411',
+        'dark-on-background': '#E3E3DE',
+        'dark-surface': '#121411',
+        'dark-surface-dim': '#121411',
+        'dark-surface-bright': '#383A36',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E3E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E3E3DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#296A45',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Student Sidebar Navigation (Shared Shell Parity) -->
+    <aside class="w-full lg:w-64 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GreenCampus</span>
+              <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Student Portal</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Notifications" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student navigation" class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="#overview" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#report" aria-current="page" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Report an Issue</span>
+          </a>
+          <a href="#my-reports" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">My Reports</span>
+          </a>
+          <a href="#impact" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">park</span>
+            <span data-design-text-token="label-lg">Campus Impact</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3 p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg" aria-hidden="true">
+          MC
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maya Chen</span>
+          <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Environmental Sci • 120 pts</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main EcoReport Form + EcoSignal Assistant -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+      <header class="flex flex-col gap-1 pb-gutter-md border-b border-light-outline-variant">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Report an Issue</h1>
+        <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Share what you noticed. EcoSignal helps route it to the right campus team.
+        </p>
+      </header>
+
+      <!-- Submission Confirmation State (Hidden until submit) -->
+      <section id="submission-success" hidden class="bg-mint-positive border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-on-mint-positive text-[28px]" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-sm text-on-mint-positive" data-design-text-token="headline-sm">Your report has reached the campus team.</h2>
+            <p class="text-body-md text-on-mint-positive" data-design-text-token="body-md">
+              Tracking ID <span class="font-mono text-mono-md font-semibold">GC-2051</span> • You can follow every step from your Overview.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="resetFormState()" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Submit another</span>
+        </button>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: EcoReport Form -->
+        <form id="ecoreport-form" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg" onsubmit="handleReportSubmit(event)">
+          <!-- Step 1: Category Selection -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">1. What kind of issue did you notice?</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Issue category">
+              <button type="button" data-category="Water Wastage" aria-checked="true" role="radio" class="cat-btn text-left p-gutter-md rounded-md border-2 border-light-primary bg-light-surface-container-low flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">water_drop</span>
+                <div class="flex flex-col">
+                  <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Water wastage</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Leaks, drips, irrigation</span>
+                </div>
+              </button>
+
+              <button type="button" data-category="Electricity Wastage" aria-checked="false" role="radio" class="cat-btn text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">bolt</span>
+                <div class="flex flex-col">
+                  <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Electricity wastage</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lights, HVAC, equipment</span>
+                </div>
+              </button>
+
+              <button type="button" data-category="Waste Management" aria-checked="false" role="radio" class="cat-btn text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">recycling</span>
+                <div class="flex flex-col">
+                  <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Waste &amp; segregation</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Bins, sorting, overflow</span>
+                </div>
+              </button>
+
+              <button type="button" data-category="GreenCare" aria-checked="false" role="radio" class="cat-btn text-left p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">park</span>
+                <div class="flex flex-col">
+                  <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Green-space &amp; plants</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Trees, gardens, soil</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Location -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">2. Where is it located?</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-light-on-surface" data-design-text-token="label-md">Building or outdoor zone</span>
+                <select class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                  <option selected>Science Hall</option>
+                  <option>Engineering Building</option>
+                  <option>North Quad Dining</option>
+                  <option>Central Library</option>
+                  <option>South Botanical Walkway</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="text-label-md text-light-on-surface" data-design-text-token="label-md">Floor &amp; specific area</span>
+                <input type="text" value="Floor 2, near Room 204 fountain" placeholder="e.g., Floor 2, near Room 204" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Description & Photo -->
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">3. Describe what you observed</span>
+              <textarea rows="3" placeholder="Briefly describe the issue so maintenance knows what tools to bring..." class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">Water fountain valve is dripping continuously and creating a small puddle by the stairwell.</textarea>
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="text-label-md text-light-on-surface" data-design-text-token="label-md">Optional photograph</span>
+              <div class="border border-dashed border-light-outline-variant rounded-md p-gutter-md bg-light-surface-container-low flex items-center gap-gutter-md">
+                <img src="images/image_1.png" alt="Attached photo of dripping drinking fountain" class="w-20 h-16 object-cover rounded-sm border border-light-outline-variant shrink-0">
+                <div class="flex flex-col gap-0.5 flex-1">
+                  <span class="text-label-md text-light-on-surface" data-design-text-token="label-md">fountain_hallway.jpg attached</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Clear photo helps EcoSignal &amp; staff verify faster.</span>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-label-md text-light-on-surface hover:bg-light-surface-container">
+                  <span data-design-text-token="label-md">Replace</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-surface-container-high">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Submit EcoReport</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: EcoSignal AI Assistant Panel -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                </span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">EcoSignal Assistant</h2>
+              </div>
+              <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Advisory only</span>
+            </header>
+
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              EcoSignal previews how your report may be triaged. Campus administrators make all final decisions.
+            </p>
+
+            <dl class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-container-high">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Suggested category</dt>
+                <dd id="ecosignal-category" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md" data-design-text-token="label-md">Water Wastage</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Suggested priority</dt>
+                <dd class="px-2.5 py-0.5 rounded-full bg-amber-pending text-on-amber-pending text-label-md" data-design-text-token="label-md">Medium (Safety slip risk)</dd>
+              </div>
+              <div class="flex flex-col gap-1 pt-1">
+                <dt class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Recommended next action</dt>
+                <dd class="text-body-md text-light-on-surface" data-design-text-token="body-md">Assign to Plumbing &amp; Utilities for valve seal inspection.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Possible Duplicate Warning -->
+          <section class="bg-amber-pending border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-2 text-on-amber-pending">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span>
+              <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Similar report nearby</h3>
+            </div>
+            <p class="text-body-sm text-on-amber-pending" data-design-text-token="body-sm">
+              <span class="font-mono font-semibold">GC-2048</span> was reported 35 mins ago at Science Hall, Floor 2 East Wing. Supporting it adds your voice without creating a duplicate.
+            </p>
+            <div class="pt-1">
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md">Support GC-2048 instead</span>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const ecoCat = document.getElementById('ecosignal-category');
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach((b) => {
+          b.setAttribute('aria-checked', 'false');
+          b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+          b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        });
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+        ecoCat.textContent = btn.dataset.category;
+      });
+    });
+
+    function handleReportSubmit(e) {
+      e.preventDefault();
+      document.getElementById('submission-success').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFormState() {
+      document.getElementById('submission-success').hidden = true;
+    }
+  </script>
+
+
+</body></html>

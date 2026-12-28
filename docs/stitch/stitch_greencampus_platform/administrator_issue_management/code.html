@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Issue Management — GreenCampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-positive': '#D8F3DC',
+        'on-mint-positive': '#0D3B22',
+        'amber-pending': '#F9EBC8',
+        'on-amber-pending': '#5C4300',
+        'coral-urgent': '#FADFD8',
+        'on-coral-urgent': '#8B2618',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#44664B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5ECC9',
+        'light-on-secondary-container': '#15371F',
+        'light-tertiary': '#4E3800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6B4E00',
+        'light-on-tertiary-container': '#F6BE39',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FAF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FAF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EF',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E3E3DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#92D5A8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#AAD0AE',
+        'dark-on-secondary': '#15371F',
+        'dark-secondary-container': '#2C4E34',
+        'dark-on-secondary-container': '#C5ECC9',
+        'dark-tertiary': '#F6BE39',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#6B4E00',
+        'dark-on-tertiary-container': '#F6BE39',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121411',
+        'dark-on-background': '#E3E3DE',
+        'dark-surface': '#121411',
+        'dark-surface-dim': '#121411',
+        'dark-surface-bright': '#383A36',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E3E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E3E3DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#296A45',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Administrator Sidebar Navigation -->
+    <aside class="w-full lg:w-64 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GreenCampus</span>
+            <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Admin Operations</span>
+          </div>
+        </div>
+        <nav aria-label="Administrator navigation" class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="#overview" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#issues" aria-current="page" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+            <span data-design-text-token="label-lg">Issue Management</span>
+          </a>
+          <a href="#assignments" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Staff &amp; Assignments</span>
+          </a>
+          <a href="#intelligence" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Campus Intelligence</span>
+          </a>
+          <a href="#greencare" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">park</span>
+            <span data-design-text-token="label-lg">GreenCare</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center gap-3 p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg" aria-hidden="true">EV</div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dr. Elena Vance</span>
+          <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sustainability Director</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Issue Management Content -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Issue Management</h1>
+          <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Search, filter, prioritize, and route campus environmental reports.</p>
+        </div>
+        <span class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 5 of 184 reports</span>
+      </header>
+
+      <!-- Filter Toolbar -->
+      <section aria-label="Filter reports" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[18px]" aria-hidden="true">search</span>
+          <input id="issue-search" type="search" oninput="filterIssues()" placeholder="Search ID, title, building..." class="w-full pl-9 pr-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+        </div>
+        <select id="cat-filter" onchange="filterIssues()" aria-label="Filter by category" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          <option value="all">All Categories</option>
+          <option value="Water">Water Wastage</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Waste">Waste &amp; Segregation</option>
+          <option value="GreenCare">GreenCare</option>
+        </select>
+        <select id="status-filter" onchange="filterIssues()" aria-label="Filter by status" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Awaiting Verification">Awaiting Verification</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select aria-label="Filter by date range" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          <option>Last 30 days</option>
+          <option>Last 7 days</option>
+          <option>Fall Term 2026</option>
+        </select>
+      </section>
+
+      <!-- Full Report Table -->
+      <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">ID</span></th>
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Issue &amp; Location</span></th>
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Category</span></th>
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Priority</span></th>
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+              <th scope="col" class="px-4 py-3 text-label-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md">Action</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-surface-container-high">
+            <tr data-cat="Water" data-status="In Progress" data-text="gc-2048 leaking drinking fountain science hall" class="issue-row hover:bg-light-surface-container-low">
+              <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">GC-2048</td>
+              <td class="px-4 py-3.5"><div class="flex flex-col"><span class="text-label-lg text-light-on-surface">Leaking Drinking Fountain</span><span class="text-body-sm text-light-on-surface-variant">Science Hall 2F • Dec 27</span></div></td>
+              <td class="px-4 py-3.5 text-body-sm text-light-on-surface-variant">Water</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-amber-pending text-on-amber-pending text-label-md">Medium</span></td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">In Progress</span></td>
+              <td class="px-4 py-3.5 text-right"><a href="#details-2048" class="text-label-md text-light-primary hover:underline">Inspect</a></td>
+            </tr>
+            <tr data-cat="Electricity" data-status="Pending" data-text="gc-2045 auditorium hvac left on engineering" class="issue-row hover:bg-light-surface-container-low">
+              <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">GC-2045</td>
+              <td class="px-4 py-3.5"><div class="flex flex-col"><span class="text-label-lg text-light-on-surface">Auditorium HVAC Left On</span><span class="text-body-sm text-light-on-surface-variant">Engineering 101 • Dec 27</span></div></td>
+              <td class="px-4 py-3.5 text-body-sm text-light-on-surface-variant">Electricity</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-coral-urgent text-on-coral-urgent text-label-md">High</span></td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-amber-pending text-on-amber-pending text-label-md">Pending</span></td>
+              <td class="px-4 py-3.5 text-right"><a href="#assign-2045" class="text-label-md text-light-primary hover:underline">Assign</a></td>
+            </tr>
+            <tr data-cat="Waste" data-status="Pending" data-text="gc-2041 overflowing compost bin north quad" class="issue-row hover:bg-light-surface-container-low">
+              <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">GC-2041</td>
+              <td class="px-4 py-3.5"><div class="flex flex-col"><span class="text-label-lg text-light-on-surface">Overflowing Compost Bin</span><span class="text-body-sm text-light-on-surface-variant">North Quad Patio • Dec 26</span></div></td>
+              <td class="px-4 py-3.5 text-body-sm text-light-on-surface-variant">Waste</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-amber-pending text-on-amber-pending text-label-md">Medium</span></td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-amber-pending text-on-amber-pending text-label-md">Pending</span></td>
+              <td class="px-4 py-3.5 text-right"><a href="#assign-2041" class="text-label-md text-light-primary hover:underline">Assign</a></td>
+            </tr>
+            <tr data-cat="Water" data-status="Awaiting Verification" data-text="gc-2039 library restroom tap seal central library" class="issue-row hover:bg-light-surface-container-low">
+              <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">GC-2039</td>
+              <td class="px-4 py-3.5"><div class="flex flex-col"><span class="text-label-lg text-light-on-surface">Library Restroom Tap Seal</span><span class="text-body-sm text-light-on-surface-variant">Central Library 1F • Dec 25</span></div></td>
+              <td class="px-4 py-3.5 text-body-sm text-light-on-surface-variant">Water</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md">Low</span></td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-amber-pending text-on-amber-pending text-label-md">Awaiting Verification</span></td>
+              <td class="px-4 py-3.5 text-right"><a href="#verify-2039" class="text-label-md text-light-primary hover:underline">Verify</a></td>
+            </tr>
+            <tr data-cat="GreenCare" data-status="Resolved" data-text="gc-1994 dry fern planters south walkway" class="issue-row hover:bg-light-surface-container-low">
+              <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">GC-1994</td>
+              <td class="px-4 py-3.5"><div class="flex flex-col"><span class="text-label-lg text-light-on-surface">Dry Fern Planters Near Courtyard</span><span class="text-body-sm text-light-on-surface-variant">South Walkway • Dec 11</span></div></td>
+              <td class="px-4 py-3.5 text-body-sm text-light-on-surface-variant">GreenCare</td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md">Low</span></td>
+              <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-mint-positive text-on-mint-positive text-label-md">Resolved</span></td>
+              <td class="px-4 py-3.5 text-right"><a href="#details-1994" class="text-label-md text-light-primary hover:underline">View</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <nav aria-label="Pagination" class="flex items-center justify-between pt-2">
+        <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Page 1 of 12</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" disabled class="px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-label-md text-light-on-surface-variant opacity-50">Previous</button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-label-md text-light-on-surface hover:bg-light-surface-container-low">Next</button>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    function filterIssues() {
+      const q = document.getElementById('issue-search').value.toLowerCase();
+      const cat = document.getElementById('cat-filter').value;
+      const st = document.getElementById('status-filter').value;
+      document.querySelectorAll('.issue-row').forEach((row) => {
+        const matchQ = !q || row.dataset.text.includes(q);
+        const matchCat = cat === 'all' || row.dataset.cat === cat;
+        const matchSt = st === 'all' || row.dataset.status === st;
+        row.hidden = !(matchQ && matchCat && matchSt);
+      });
+    }
+  </script>
+
+
+</body></html>

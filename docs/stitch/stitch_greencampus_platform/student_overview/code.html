@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Overview — GreenCampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-positive': '#D8F3DC',
+        'on-mint-positive': '#0D3B22',
+        'amber-pending': '#F9EBC8',
+        'on-amber-pending': '#5C4300',
+        'coral-urgent': '#FADFD8',
+        'on-coral-urgent': '#8B2618',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#44664B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5ECC9',
+        'light-on-secondary-container': '#15371F',
+        'light-tertiary': '#4E3800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6B4E00',
+        'light-on-tertiary-container': '#F6BE39',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FAF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FAF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EF',
+        'light-surface-container': '#EFEEE9',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E3E3DE',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#92D5A8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#AAD0AE',
+        'dark-on-secondary': '#15371F',
+        'dark-secondary-container': '#2C4E34',
+        'dark-on-secondary-container': '#C5ECC9',
+        'dark-tertiary': '#F6BE39',
+        'dark-on-tertiary': '#402D00',
+        'dark-tertiary-container': '#6B4E00',
+        'dark-on-tertiary-container': '#F6BE39',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121411',
+        'dark-on-background': '#E3E3DE',
+        'dark-surface': '#121411',
+        'dark-surface-dim': '#121411',
+        'dark-surface-bright': '#383A36',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E3E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E3E3DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#296A45',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Student Sidebar Navigation (Shared Shell) -->
+    <aside class="w-full lg:w-64 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GreenCampus</span>
+              <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Student Portal</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Notifications" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+
+        <nav aria-label="Student navigation" class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="#overview" aria-current="page" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#report" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Report an Issue</span>
+          </a>
+          <a href="#my-reports" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">My Reports</span>
+          </a>
+          <a href="#impact" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">park</span>
+            <span data-design-text-token="label-lg">Campus Impact</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3 p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg" aria-hidden="true">
+          MC
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maya Chen</span>
+          <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Environmental Sci • 120 pts</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Student Content -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-xl">
+      <!-- Top Welcome & Primary CTA -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Good morning, Maya</h1>
+          <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Every small action helps. Spot an issue on campus? Let the team know in under a minute.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+          <!-- Primary Action: Report an Issue -->
+          <a href="#report-issue" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Report an Issue</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Student Summary Metrics -->
+      <section aria-label="Your sustainability summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="text-label-md text-light-on-surface-variant" data-design-text-token="label-md">My active reports</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">2</span>
+            <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1 in progress, 1 pending</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-amber-pending text-on-amber-pending">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          </span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Resolved together</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">5</span>
+            <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verified by campus team</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-mint-positive text-on-mint-positive">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+          </span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Green Points</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">120</span>
+            <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Optional community credit</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Main Two-Column Grid: Active Reports + Community Support -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- My Active & Recently Updated Reports -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">My active reports</h2>
+            <a href="#all-reports" class="text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View all</a>
+          </div>
+
+          <!-- Report 1: In Progress with Lifecycle Stepper -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">GC-2048</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">• Water</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Leaking Drinking Fountain</h3>
+                <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Science Hall • Floor 2, East Wing • Updated 35m ago</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">build</span>
+                <span class="text-label-md" data-design-text-token="label-md">In Progress</span>
+              </span>
+            </header>
+
+            <!-- EcoAction Lifecycle Bar -->
+            <div class="flex flex-col gap-1.5">
+              <div class="grid grid-cols-5 gap-1.5" aria-label="Status progress: In Progress (step 3 of 5)">
+                <div class="h-2 rounded-full bg-light-primary"></div>
+                <div class="h-2 rounded-full bg-light-primary"></div>
+                <div class="h-2 rounded-full bg-light-primary"></div>
+                <div class="h-2 rounded-full bg-light-surface-container-high"></div>
+                <div class="h-2 rounded-full bg-light-surface-container-high"></div>
+              </div>
+              <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                <span data-design-text-token="body-sm">Assigned to Marcus Thorne</span>
+                <span data-design-text-token="body-sm">Next: Verification</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Report 2: Pending -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">GC-2041</span>
+                  <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">• Waste</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Overflowing Compost Bin</h3>
+                <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">North Quad Dining Patio • Submitted yesterday</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-pending text-on-amber-pending shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                <span class="text-label-md" data-design-text-token="label-md">Pending</span>
+              </span>
+            </header>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Your report has reached the campus team and is queued for morning review.
+            </p>
+          </article>
+        </section>
+
+        <!-- Right Column: Nearby Community Reports ("Me Too") & Campus Highlights -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nearby on campus</h2>
+              <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Support with Me Too</span>
+            </div>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Auditorium HVAC Left On</h3>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Engineering Bldg • Room 101</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-coral-urgent text-on-coral-urgent">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+                  <span class="text-label-md" data-design-text-token="label-md">Electricity</span>
+                </span>
+              </header>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Cooling system running at full capacity in an unoccupied lecture hall after 8 PM.
+              </p>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container-high">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">GC-2045</span>
+                <button type="button" data-count="14" data-supported="false" onclick="toggleMeToo(this)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+                  <span class="me-too-label" data-design-text-token="label-md">Me Too (14)</span>
+                </button>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Campus Sustainability Highlight -->
+          <article class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">park</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Campus highlight</h3>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Native pollinator beds along the South Walkway completed their spring inspection with 100% healthy growth.
+            </p>
+            <span class="text-label-md text-light-primary" data-design-text-token="label-md">GreenCare • Verified this week</span>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleMeToo(btn) {
+      const supported = btn.dataset.supported === 'true';
+      let count = parseInt(btn.dataset.count, 10);
+      const label = btn.querySelector('.me-too-label');
+      if (supported) {
+        count -= 1;
+        btn.dataset.supported = 'false';
+        btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+        btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+      } else {
+        count += 1;
+        btn.dataset.supported = 'true';
+        btn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      }
+      btn.dataset.count = String(count);
+      label.textContent = 'Me Too (' + count + ')';
+    }
+  </script>
+
+
+</body></html>
